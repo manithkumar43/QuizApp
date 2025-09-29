@@ -1,13 +1,16 @@
 package com.crio.xquiz;
 import java.util.*;
+import javax.lang.model.util.ElementScanner6;
 
 public class Question{
     //TODO: Define the variable to store the question text
+    private String QuestionText;
     //TODO: Define the variable to store the answer text
+    private String answer;
     //TODO: Define the variable to store the list of text choices
-
-    // TODO: Create the Question class constructor 
-    // use the  signature :  public Question(String questionText, List<String> choices, String answer)
+    private List<String> choices;
+    
+        // use the  signature :  public Question(String questionText, List<String> choices, String answer)
     // Include the following validations
 
         // Validate: If QuestionText is  null or empty
@@ -34,6 +37,53 @@ public class Question{
     //TODO: Create the method checkAnswer() with signature: public boolean checkAnswer(String answer)
         // Validate: If answer provided in the input matches the existing answer for the given question, then return True
         // Else:  return False.
+
+
+    // TODO: Create the Question class constructor 
+
+
+    public Question(String QuestionText, List<String> choices,String answer){
+        if(QuestionText.isEmpty() || QuestionText== null){
+                System.out.println("Question text cannot be null or empty!");
+        }else if(choices.isEmpty() || choices==null)
+        {
+                System.out.println("QChoices cannot be null or empty!");
+        }else if(answer.isEmpty() || answer==null)
+        {
+                System.out.println("Answer cannot be null or empty!");
+        }
+        else if(!choices.contains(answer))
+        {
+                System.out.println("Answer is not present among the choices!");
+        }else{
+                this.QuestionText = QuestionText;
+                this.choices = choices;
+                this.answer = answer;
+        }
+        
+        }
+        public String getQuestionText() {
+                return QuestionText;
+        }
+
+        public String getAnswer() {
+                return answer;
+        }
+
+        public List<String> getChoices() {
+                return choices;
+        }
+
+        public boolean checkAnswer(String answer){
+                if(answer == null){
+                        return true;
+                }else{
+                        return answer.equals(this.answer);
+                }
+        }
+
+
+
 
 
 public void display(){
